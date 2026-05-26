@@ -1,0 +1,342 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚡ TEGE-666- Password Generator ⚡</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+     <style>
+        body {
+            /* 1. Lokasi gambar */
+            background-image: url('https://i.gyazo.com/cc299a7eeefc110c7d62c46c15d116e5.gif'); 
+            
+            /* 2. Agar gambar tidak berulang-ulang */
+            background-repeat: url('https://i.gyazo.com/cc299a7eeefc110c7d62c46c15d116e5.gif');
+            
+            /* 3. Agar gambar menutupi seluruh layar */
+            background-size: cover; 
+            
+            /* 4. Agar gambar tetap di posisinya saat di-scroll */
+            background-attachment: fixed; 
+            
+            /* 5. Posisi gambar di tengah layar */
+            background-position: center; 
+        @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Orbitron:wght@400;500;700;900&display=swap');
+        
+        .anime-font {
+            font-family: 'Press Start 2P', cursive;
+        }
+        
+        .cyber-font {
+            font-family: 'Orbitron', sans-serif;
+        }
+        
+        .maskot-animation {
+            animation: float 3s ease-in-out infinzite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .password-card {
+            transition: all 0.3s ease;
+        }
+        
+        .password-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(99, 59, 209, 0.3);
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(0, 131, 143, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(0, 131, 143, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(0, 131, 143, 0); }
+        }
+        
+        .glow {
+            box-shadow: 0 10px 25px rgba(99, 59, 209, 0.3);
+        }
+        
+        .cyber-gradient {
+            background: https://i.gyazo.com/e901e04aece9e5a8c888243d7e200f78.gif
+        }
+        
+        .cyber-border {
+            border: 2px solid #592ac7;
+        }
+    </style>
+<style>
+/* INPUT KOLOM UNGU */
+input[type="text"],
+#password,
+#website,
+#userid{
+    background: rgba(120, 0, 255, 0.25) !important;
+    border: 2px solid #4df3ff !important;
+    color: #ffffff !important;
+    box-shadow: 0 0 12px #4df3ff;
+}
+
+/* Placeholder warna */
+input::placeholder{
+    color: #b3f0ff !important;
+}
+
+/* Efek saat diklik */
+input:focus{
+    background: rgba(140, 0, 255, 0.35) !important;
+    border: 2px solid #66edff !important;
+    box-shadow: 0 0 20px #66ffff !important;
+}
+
+/* Tombol utama ungu */
+#generateBtn{
+    background: linear-gradient(90deg, #6a00ff, #00ffea) !important;
+    border: none;
+    box-shadow: 0 0 15px #00d9ff;
+}
+
+/* Tombol copy */
+#copyBtn{
+    background: linear-gradient(90deg, #ff0000, #ff0000) !important;
+    border: none;
+    box-shadow: 0 0 15px #000000;
+}
+
+/* Tombol ide */
+#ideasBtn{
+    background: rgba(180, 100, 255, 0.2) !important;
+    border: 2px solid #66edff !important;
+    color: #ffffff !important;
+}
+
+/* Kotak statistik */
+.grid .bg-cyan-100{
+    background: rgba(128, 0, 255, 0.35) !important;
+    border: 2px solid #66faff !important;
+    color: white !important;
+    box-shadow: 0 0 15px #00ffff;
+}
+
+/* Text statistik */
+.grid .text-cyan-800,
+.grid .text-cyan-600{
+    color: #ffffff !important;
+}
+<style>
+
+/* Semua label jadi putih */
+label,
+h2,
+p,
+span,
+.small-text,
+.text-cyan-800,
+.text-cyan-600,
+.text-cyan-900,
+.cyber-font,
+.anime-font {
+    color: #ffffff !important;
+}
+
+/* Tulisan WEBSITE, USER ID, PASSWORD */
+label.block {
+    color: #ffffff !important;
+    text-shadow: 0 0 10px #66fff7;
+}
+
+/* Judul Reset Password Kepintaran */
+h2 {
+    color: #ffffff !important;
+    text-shadow: 0 0 12px #66ffff;
+}
+
+/* Footer bawah */
+footer,
+.footer,
+.footer p,
+.text-center {
+    color: #ffffff !important;
+}
+
+/* Statistik bawah */
+.grid div,
+.grid .text-2xl,
+.grid .text-xs {
+    color: #ffffff !important;
+}
+
+</style>
+        <!-- Main Content -->
+        <div class="p-6">
+            <!-- Reset Password Kepintaran -->
+            <div class="bghttps://w0.peakpx.com/wallpaper/940/199/HD-wallpaper-meliodas-7dts-thumbnail.jpg">
+                <h2 class="text-lg font-bold cyber-font text-cyan-900 mb-4 flex items-center">
+                    <i class="fas fa-shield-alt mr-2"></i> Reset Password Kepintaran ⚔️
+                </h2>
+                
+                <div class="space-y-4">
+                    <!-- Website Input -->
+                    <div>
+                        <label class="block text-sm font-medium text-cyan-800 mb-1">WEBSITE :</label>
+                        <input type="text" id="website" 
+                               class="w-full px-4 py-2 border border-cyan-300 rounded-lg focus:ring-2 focus:ring-cyan-500 focus:border-transparent bg-white"
+                               value="KEJU4D">
+                    </div>
+                    
+                    <!-- User ID Input -->
+                    <div>
+                        <label class="block text-sm font-medium text-cyan-800 mb-1">USER ID :</label>
+                        <input type="text" id="userid" 
+                               class="w-full px-4 py-2 border border-cyan-300 rounded-lg focus:ring-2 focus:ring-cyan-500 focus:border-transparent bg-white"
+                               value="kejulumer198">
+                    </div>
+                    
+                    <!-- Password Input -->
+                    <div>
+                        <label class="block text-sm font-medium text-cyan-800 mb-1">
+                            PASSWORD (8 Karakter Simpel) :
+                        </label>
+                        <input type="text" id="password" 
+                               class="w-full px-4 py-2 border border-cyan-300 rounded-lg focus:ring-2 focus:ring-cyan-500 focus:border-transparent bg-cyan-50 text-cyan-800 font-mono font-bold"
+                               value="">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="space-y-4 mb-6">
+                <button id="generateBtn" 
+                        class="w-full py-3 px-4 bg-cyan-600 hover:bg-cyan-700 text-white font-bold rounded-lg transition-all duration-300 transform hover:scale-105 cyber-font flex items-center justify-center">
+                    <i class="fas fa-dice mr-2"></i> 
+                    🎮 BISMILLAH PASWORD BERHASIL 🎮
+                </button>
+                
+                <button id="copyBtn" 
+                        class="w-full py-3 px-4 bg-cyan-400 hover:bg-cyan-500 text-white font-bold rounded-lg transition-all duration-300 transform hover:scale-105 cyber-font flex items-center justify-center">
+                    <i class="fas fa-copy mr-2"></i> 
+                    ⚡ COPY DATA DAN UCAPKAN TERIMA KASIH (WEB - USER - PASS) ⚡
+                </button>
+                
+                <button id="ideasBtn" 
+                        class="w-full py-2 px-4 bg-cyan-100 hover:bg-cyan-200 text-cyan-800 font-semibold rounded-lg transition-all duration-300 cyber-font flex items-center justify-center border border-cyan-300">
+                    <i class="fas fa-lightbulb mr-2"></i> 
+                    💡 Cari Ide User ID TOBRUT KEJU4D
+                </button>
+            </div>
+
+            <!-- Stats Section -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                <div class="bg-cyan-100 rounded-lg p-4 text-center border border-cyan-200">
+                    <div class="text-2xl font-bold text-cyan-800">8</div>
+                    <div class="text-xs text-cyan-600">Karakter Password</div>
+                </div>
+                <div class="bg-cyan-100 rounded-lg p-4 text-center border border-cyan-200">
+                    <div class="text-2xl font-bold text-cyan-800">∞</div>
+                    <div class="text-xs text-cyan-600">Opsi User ID</div>
+                </div>
+                <div class="bg-cyan-100 rounded-lg p-4 text-center border border-cyan-200">
+                    <div class="text-2xl font-bold text-cyan-800">24/7</div>
+                    <div class="text-xs text-cyan-600">Ready to Rock</div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="text-center text-xs text-cyan-800">
+                <p>© 2023 KEPINTARAN PASSWORD GENERATOR | POWERED BY PEMERSATU BANGSA SRI LANKA</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Animate mascot
+        let posisiY = 15;
+        let berjalanTurun = true;
+
+        function animateMascot() {
+            const mascot = document.getElementById('mascot');
+            
+            if (berjalanTurun) {
+                posisiY += 1;
+                if (posisiY >= 25) {
+                    berjalanTurun = false;
+                }
+            } else {
+                posisiY -= 1;
+                if (posisiY <= 10) {
+                    berjalanTurun = true;
+                }
+            }
+            
+            mascot.style.transform = `translateY(${posisiY}px)`;
+            setTimeout(animateMascot, 50);
+        }
+
+        // Generate password function
+        function generatePasswordOnly() {
+            const kataPilihan = ["lucky", "wins", "menang", "kalah", "game", "bukit", "candy"];
+            const kataDasar = kataPilihan[Math.floor(Math.random() * kataPilihan.length)];
+            const sisaPanjang = 8 - kataDasar.length;
+            let angkaBelakang = '';
+            
+            for (let i = 0; i < sisaPanjang; i++) {
+                angkaBelakang += Math.floor(Math.random() * 10);
+            }
+            
+            const passwordRandom = kataDasar + angkaBelakang;
+            document.getElementById('password').value = passwordRandom;
+        }
+
+        // Show username ideas
+        function showUsernameIdeas() {
+            const kataDepan = ["Sultan", "Shadow", "Alpha", "Lucky", "Hoki", "Win", "Gacor"];
+            const kataBelakang = ["Maxwin", "JP", "Ryzen", "Kampiun", "Zonk", "Loss"];
+            
+            const ide1 = `${kataDepan[Math.floor(Math.random() * kataDepan.length)]}${kataBelakang[Math.floor(Math.random() * kataBelakang.length)]}${Math.floor(Math.random() * 90) + 10}`;
+            const ide2 = `${kataDepan[Math.floor(Math.random() * kataDepan.length)]}${kataBelakang[Math.floor(Math.random() * kataBelakang.length)]}${Math.floor(Math.random() * 90) + 10}`;
+            
+            alert(`Rekomendasi nama User ID buat lo:\n\n1. ${ide1}\n2. ${ide2}`);
+        }
+
+        // Copy data function
+        function copyData() {
+            const website = document.getElementById('website').value;
+            const userId = document.getElementById('userid').value;
+            const password = document.getElementById('password').value;
+            
+            if (website && userId && password) {
+                const textToCopy = `WEBSITE: ${website}\nUSER ID: ${userId}\nPASS: ${password}`;
+                navigator.clipboard.writeText(textToCopy).then(() => {
+                    alert('Data akun berhasil disalin ke clipboard!');
+                });
+            } else {
+                alert('Kolom Website, User ID, dan Password jangan sampai kosong!');
+            }
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            // Setup event listeners
+            document.getElementById('generateBtn').addEventListener('click', generatePasswordOnly);
+            document.getElementById('copyBtn').addEventListener('click', copyData);
+            document.getElementById('ideasBtn').addEventListener('click', showUsernameIdeas);
+            
+            // Start mascot animation
+            animateMascot();
+            
+            // Add pulse effect to generate button
+            document.getElementById('generateBtn').classList.add('pulse');
+        });
+    </script>
+</body>
+</html>
